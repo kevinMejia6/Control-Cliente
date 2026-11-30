@@ -22,11 +22,25 @@
     for(const s of c.timing.segments){if(s.status==='Finalizado')continue;byState[s.status]+=Math.max(0,(s.endedAt===null?current:stamp(s.endedAt))-stamp(s.startedAt));}
     const last=c.timing.segments.at(-1);return{byState,totalMs:Object.values(byState).reduce((a,b)=>a+b,0),currentMs:c.status==='Finalizado'?0:Math.max(0,current-stamp(last.startedAt)),partial:c.timing.legacy,startedAt:c.timing.startedAt};
   }
+  // SLA in this app means elapsed calendar time from the original opening to the latest closure.
+  // A date-only legacy opening is explicitly approximate; state-tracking migration is not an opening.
+  function sla(c,now=Date.now()){
+    const parse=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(value)&&Number.isFinite(Date.parse(value))?Date.parse(value):null;
+    let start=parse(c.openedAt)??parse(c.createdAt),estimated=false,source='timestamp';
+    if(start===null){const events=(c.history||[]).filter(h=>h.type==='case_created'||/^Caso creado(?: y|\.)/i.test(h.text||'')).map(h=>parse(h.at)).filter(t=>t!==null);if(events.length){start=Math.min(...events);source='history';}}
+    if(start===null&&c.timing&&!c.timing.legacy){start=parse(c.timing.startedAt);source='tracking';}
+    if(start===null&&/^\d{4}-\d{2}-\d{2}$/.test(c.opened||'')){const t=Date.parse(c.opened+'T00:00:00-06:00');if(Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===c.opened){start=t;estimated=true;source='date';}}
+    const closed=c.status==='Finalizado';let end=closed?parse(c.closedAt):typeof now==='number'?now:Date.parse(now);
+    if(closed&&end===null){const candidates=(c.history||[]).filter(h=>h.toStatus==='Finalizado').map(h=>parse(h.at)).filter(t=>t!==null);const last=c.timing?.segments?.at(-1);if(last?.status==='Finalizado'){const at=parse(last.startedAt);if(at!==null&&(!c.timing.legacy||c.timing.segments.length>1))candidates.push(at);}if(candidates.length)end=Math.max(...candidates);}
+    const reason=start===null?'missing-opening':end===null||!Number.isFinite(end)?'missing-closure':end<start?'invalid-order':null;
+    return{totalMs:reason?null:end-start,openedAt:start===null?null:new Date(start).toISOString(),closedAt:closed&&end!==null&&Number.isFinite(end)?new Date(end).toISOString():null,closed,estimated,source,reason};
+  }
   function metrics(cases,clientId,now=Date.now()){
     const rows=cases.filter(c=>c.clientId===clientId),open=rows.filter(c=>c.status!=='Finalizado');
     const points=groups.map(([id,label,statuses])=>({id,label,statuses,count:open.filter(c=>statuses.includes(c.status)).length}));
+    const closedSlas=rows.filter(c=>c.status==='Finalizado').map(c=>sla(c,now)).filter(t=>t.totalMs!==null);
     const complete=rows.filter(c=>c.status==='Finalizado'&&c.timing&&!c.timing.legacy),times=rows.map(c=>summary(c,now));
-    return{points,total:rows.length,open:open.length,done:rows.length-open.length,measuredClosures:complete.length,averageCloseMs:complete.length?complete.reduce((n,c)=>n+summary(c,now).totalMs,0)/complete.length:null,developmentMs:times.reduce((n,t)=>n+t.byState['En desarrollo']+t.byState['Escalado a desarrollo'],0),partial:times.some(t=>t.partial)};
+    return{slaAverageMs:closedSlas.length?closedSlas.reduce((n,t)=>n+t.totalMs,0)/closedSlas.length:null,slaCases:closedSlas.length,slaEstimatedCount:closedSlas.filter(t=>t.estimated).length,points,total:rows.length,open:open.length,done:rows.length-open.length,measuredClosures:complete.length,averageCloseMs:complete.length?complete.reduce((n,c)=>n+summary(c,now).totalMs,0)/complete.length:null,developmentMs:times.reduce((n,t)=>n+t.byState['En desarrollo']+t.byState['Escalado a desarrollo'],0),partial:times.some(t=>t.partial)};
   }
-  return{states,groups,start,transition,summary,metrics,valid};
+  return{states,groups,start,transition,summary,metrics,valid,sla};
 });

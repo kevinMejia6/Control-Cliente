@@ -86,3 +86,9 @@ La bitácora de cada caso muestra arriba la etapa actual y cuánto lleva en ella
 ### Eliminar un cliente
 
 En la ficha del cliente, «Eliminar cliente» abre una confirmación con el número de casos y archivos asociados. La eliminación incluye sus casos (abiertos y finalizados), bitácoras, tiempos, recordatorios y adjuntos; no afecta a otros clientes. Se puede descargar un respaldo antes de confirmar. El guardado local es atómico y utiliza la sincronización existente con Firebase.
+
+### SLA: tiempo total del caso
+
+Para Estefany, «SLA» mide tiempo calendario desde la apertura original hasta el cierre más reciente. Mientras está abierto, cuenta hasta el momento actual; al finalizar se detiene. Si se reabre, incluye todo el intervalo desde la apertura original, también los períodos cerrados anteriores. Esto se muestra por separado de la suma de tiempos por estado. No aplica metas de respuesta, horarios laborales ni semáforos de cumplimiento.
+
+Los casos nuevos guardan `openedAt` con fecha y hora exactas. Para los anteriores se usa la fecha de creación registrada en la bitácora o la medición original completa. Si solo existe fecha de solicitud, se calcula desde las 00:00 de El Salvador y se etiqueta «Aproximado». Un caso finalizado sin evidencia de fecha de cierre no muestra un tiempo inventado. El SLA aparece en el detalle, listados, CSV y promedio de cierre por cliente; se conserva mediante la sincronización y los respaldos existentes.
