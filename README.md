@@ -82,3 +82,7 @@ La app se puede instalar (manifest y service worker en la raíz del sitio).
 ### Tiempo en la bitácora
 
 La bitácora de cada caso muestra arriba la etapa actual y cuánto lleva en ella (se actualiza sola), con el acumulado por estado. Cada cambio de estado indica cuánto estuvo el caso en la etapa anterior.
+
+### Eliminar un cliente
+
+En la ficha del cliente, «Eliminar cliente» abre una confirmación con el número de casos y archivos asociados. La eliminación incluye sus casos (abiertos y finalizados), bitácoras, tiempos, recordatorios y adjuntos; no afecta a otros clientes. Se puede descargar un respaldo antes de confirmar. El guardado local es atómico y utiliza la sincronización existente con Firebase.

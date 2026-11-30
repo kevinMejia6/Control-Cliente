@@ -7,3 +7,5 @@
 .header-end .reminder-label{display:none}
 
 footer .footer-credit{display:block;font-size:12px}footer .footer-credit strong{font-weight:650;color:var(--purple)}@media(max-width:600px){footer{flex-wrap:wrap;justify-content:center;text-align:center}footer .footer-credit{width:100%}}
+
+.delete-client-check{display:flex;align-items:flex-start;gap:10px;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.6;margin:16px 0}.delete-client-check input{margin-top:5px;flex-shrink:0;width:17px;height:17px;accent-color:#b84652}
