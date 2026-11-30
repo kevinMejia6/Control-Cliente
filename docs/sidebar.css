@@ -1,0 +1,49 @@
+/* Sidebar: compact navigation, grouped tools and a profile anchored outside the scrolling body. */
+#sidebar{padding:24px 16px 16px;padding-bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(165deg,#292438 0,#202230 37%,#202230 100%);border-right:1px solid #ffffff08;overflow:hidden;gap:0;color:#c7c3d3}
+#sidebar .sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px;min-height:40px;flex-shrink:0}
+#sidebar .brand{font-size:30px;gap:10px;letter-spacing:-1.4px;padding:0;line-height:1;color:#faf7ff;font-weight:750}
+#sidebar .brand-mark{width:33px;height:33px;border-radius:11px;font-size:27px;background:#a185e6;box-shadow:0 4px 14px #9568df24}
+#sidebar .brand-dot{color:#af94eb;margin-left:-9px}
+#sidebar #sidebar-close{display:grid;place-items:center;width:28px;height:28px;min-width:28px;border-radius:8px;border:1px solid transparent;color:#8e859f;background:transparent;font-size:13px}
+#sidebar #sidebar-close:hover{background:#ffffff08;border-color:#ffffff10;color:#dfcafa}
+#sidebar .workspace{display:flex;align-items:center;gap:10px;padding:12px;margin:27px 0 27px;min-width:0;background:#ffffff04;border:1px solid #ffffff0c;border-radius:12px;flex-shrink:0;color:#e3dcea;box-shadow:none}
+#sidebar .workspace-icon{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:9px;font-size:13px;color:#c2a7e8;background:#ac8cdd17;flex-shrink:0}
+#sidebar .workspace>div{min-width:0}#sidebar .workspace strong{font-weight:600;font-size:12px;line-height:1.5;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sidebar .workspace small{color:#93899f;font-size:11px;line-height:1.5;margin-top:3px}
+#sidebar .sidebar-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5b496d transparent;padding:0 1px 14px}
+#sidebar .nav-label{padding:0 12px;margin:0 0 11px;font-size:9px;letter-spacing:1.7px;font-weight:650;color:#7e758d;line-height:1.5}
+#sidebar nav{margin:0;display:grid;gap:6px}
+#sidebar nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:12px 14px;border-radius:10px;background:transparent;color:#ada5bc;font-size:14px;font-weight:500;line-height:1.5;border:1px solid transparent;box-shadow:none;white-space:nowrap}
+#sidebar nav button>.ui-icon{width:19px;font-size:15px;color:#92899f;flex-shrink:0}
+#sidebar nav button:hover{background:#ffffff05;color:#f0e7fa;border-color:#ffffff06}
+#sidebar nav button.active{color:#f5eeff;background:linear-gradient(100deg,#7956bc59,#7956bc24);border-color:#ad84df26;box-shadow:inset 3px 0 #a67ed8;font-weight:600}
+#sidebar nav button.active>.ui-icon{color:#c3a4e8}
+#sidebar nav button.active:hover{background:#7956bc59}
+#sidebar .sidebar-tools{margin-top:33px;padding-top:22px;border-top:1px solid #ffffff08}
+#sidebar .sidebar-tool-icon{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border-radius:8px;background:#ffffff04;color:#998aaf;font-size:13px}
+#sidebar .install-app{display:flex;align-items:center;gap:9px;width:100%;min-height:43px;padding:7px 9px;margin:0 0 4px;border:1px solid transparent;border-radius:10px;background:transparent;color:#b1a6c1;font-size:14px;font-weight:500;text-align:left;box-shadow:none}
+#sidebar .install-app[hidden]{display:none!important}
+#sidebar .install-app:hover{background:#ffffff05;color:#eee0fa}
+#sidebar .simple-backup{padding:0;margin:0;border:1px solid transparent;border-radius:10px;background:transparent;box-shadow:none}
+#sidebar .simple-backup>summary{display:flex;align-items:center;gap:9px;list-style:none;min-height:43px;padding:7px 9px;color:#b1a6c1;font-size:14px;font-weight:500;cursor:pointer;line-height:1.5}
+#sidebar .simple-backup>summary::-webkit-details-marker{display:none}
+#sidebar .simple-backup>summary::after{content:none}
+#sidebar .simple-backup>summary:hover{background:#ffffff05;border-radius:10px;color:#eee0fa}
+#sidebar .backup-chevron{margin-left:auto;font-size:9px;color:#80738f;transition:transform .18s}
+#sidebar .simple-backup[open]{background:#ffffff03;border-color:#ffffff06}
+#sidebar .simple-backup[open] .backup-chevron{transform:rotate(180deg)}
+#sidebar .backup-actions{display:grid;gap:2px;padding:0 8px 8px 25px}
+#sidebar .backup-actions>button{display:flex;align-items:center;gap:10px;padding:10px 8px;min-height:38px;border-radius:7px;color:#ac9dbf;font-size:12px;text-align:left;line-height:1.5;width:100%}
+#sidebar .backup-actions>button i{font-size:11px;color:#857197}
+#sidebar .backup-actions>button:hover{background:#ac8cdd0b;color:#e6d4f6}
+#sidebar .profile{flex-shrink:0;display:flex;align-items:center;gap:10px;margin:0;padding:16px 5px 1px;border-top:1px solid #ffffff0a;color:#ece3f7;font-size:13px;font-weight:600;min-width:0}
+#sidebar .profile .avatar{width:34px;height:34px;min-width:34px;flex-shrink:0;background:#ac91d92b;border:1px solid #b99ae33b;color:#d7bdf5;font-size:13px;font-weight:600}
+#sidebar .sidebar-profile-name{min-width:0;flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px;line-height:1.5}
+#sidebar .profile small{color:#81768f;font-size:10px;margin-top:3px;line-height:1.5;overflow:hidden;text-overflow:ellipsis}
+#sidebar .profile button{display:grid;place-items:center;margin-left:auto;flex-shrink:0;width:29px;height:29px;border-radius:8px;color:#8c7b9e;background:transparent}
+#sidebar .profile button>.fa-solid{font-size:13px}
+#sidebar .profile button:hover{background:#ffffff07;color:#e4d1fa}
+#sidebar button:focus-visible,#sidebar summary:focus-visible,#sidebar a:focus-visible{outline:2px solid #bea0e9;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){#sidebar nav button,#sidebar .install-app,#sidebar .simple-backup>summary,#sidebar .profile button{transition:background .18s,color .18s,border-color .18s}}
+@media(max-height:630px){#sidebar{padding-top:17px;padding-bottom:12px}#sidebar .workspace{margin-top:18px;margin-bottom:19px;padding:10px}#sidebar .sidebar-tools{margin-top:22px;padding-top:17px}#sidebar .profile{padding-top:12px}#sidebar .sidebar-heading{min-height:35px}}
+@media(max-height:460px){#sidebar .workspace{margin:12px 0;padding:8px}#sidebar .workspace small{display:none}#sidebar .sidebar-tools{margin-top:15px;padding-top:13px}#sidebar nav button{min-height:41px;padding-top:9px;padding-bottom:9px}}
