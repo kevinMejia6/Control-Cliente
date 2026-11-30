@@ -39,3 +39,31 @@ html:not([data-auth=in]) #sidebar,html:not([data-auth=in]) .app,html:not([data-a
 .pager-buttons{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.pager-btn{min-width:36px;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line,#e6e1ef);background:#fff;color:inherit;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.pager-btn:hover:not(:disabled){background:#f3eefc;border-color:#d9cdf3}.pager-btn.current{background:#7052d8;border-color:#7052d8;color:#fff}.pager-btn:disabled{opacity:.45;cursor:default}.pager-btn:focus-visible{outline:3px solid #7052d855;outline-offset:1px}.pager-gap{padding:0 4px}
 @media(max-width:600px){.case-search{padding:12px 14px}.pager{padding:12px 14px;justify-content:center;text-align:center}.pager-text{display:none}.pager-btn{min-width:40px;height:40px}}
 :root[data-theme=dark] .pager-btn{background:#211d2c;border-color:#3a3249}:root[data-theme=dark] .pager-btn:hover:not(:disabled){background:#2e2740}:root[data-theme=dark] .pager-btn.current{background:#7052d8;border-color:#7052d8;color:#fff}:root[data-theme=dark] .pager,:root[data-theme=dark] .case-search{border-color:#3a3249}
+
+/* Keep the footer at the bottom of short pages, and after the content on long pages. */
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.app>header{flex-shrink:0}
+.app>main{flex:1 0 auto;width:100%;margin:0 auto}
+.site-footer{flex-shrink:0;margin-top:auto;min-height:68px;padding:20px 36px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;background:var(--surface,#fff)}
+.site-footer .footer-status{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.site-footer .footer-status span{display:inline}
+.site-footer .save-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#73a78d;flex-shrink:0;margin:0}
+.footer-status[data-state=pending] .save-dot{background:#c6a154}.footer-status[data-state=error] .save-dot{background:#c57664}
+.site-footer .footer-credit{display:block;width:auto;font-size:12px;white-space:nowrap}
+.site-footer .footer-credit strong{font-weight:700;letter-spacing:.7px;color:var(--purple)}
+/* Icon-only header actions keep their accessible names and hover/focus tooltips. */
+.header-end{gap:10px}
+.header-end #today,.header-end .header-line,.header-end .account-button>span,.header-end .theme-toggle>span,.header-end .reminder-label{display:none!important}
+.header-end #cloud-account,.header-end #theme-toggle,.header-end #reminder-center,.header-end #user-menu-button{display:inline-flex!important;position:relative;align-items:center;justify-content:center;width:42px;height:42px;min-height:42px;max-width:42px;flex:0 0 42px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);color:var(--purple);font-size:16px;box-shadow:none;gap:0}
+.header-end #cloud-account[data-state=synced]{background:#f0f8f4;color:#40816a;border-color:#dcece3}
+.header-end #cloud-account[data-state=error]{color:#b46546;background:#fff6f0;border-color:#f0ddcf}
+.header-end #cloud-account:hover,.header-end #theme-toggle:hover,.header-end #reminder-center:hover,.header-end #user-menu-button:hover{background:#f1ecfb;border-color:#d8caee}
+.header-end #reminder-count{position:absolute;right:-5px;top:-5px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--surface,#fff);border-radius:10px;font-size:9px;line-height:1;background:#f4e5db;color:#985a35}
+.header-end button[aria-label]::after{content:attr(aria-label);position:absolute;top:calc(100% + 10px);right:0;z-index:120;background:#282335;color:#fff;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:500;line-height:1.4;white-space:nowrap;box-shadow:0 4px 15px #16122420;pointer-events:none;opacity:0;visibility:hidden}
+.header-end button[aria-label]:hover::after,.header-end button[aria-label]:focus-visible::after{opacity:1;visibility:visible}
+.header-end button[aria-expanded=true]::after{display:none}
+:root[data-theme=dark] .site-footer{background:#1c1d2b}
+:root[data-theme=dark] .header-end #cloud-account,:root[data-theme=dark] .header-end #theme-toggle,:root[data-theme=dark] .header-end #reminder-center,:root[data-theme=dark] .header-end #user-menu-button{background:#2c2940;border-color:#49405e;color:#ceb7f2}
+:root[data-theme=dark] .header-end #cloud-account[data-state=synced]{background:#253a31;border-color:#3a5549;color:#a3d8bf}
+:root[data-theme=dark] .header-end button[aria-label]::after{background:#e9e2f4;color:#282035}
+@media(max-width:600px){.header-end{gap:7px!important}.header-end #cloud-account,.header-end #theme-toggle,.header-end #reminder-center,.header-end #user-menu-button{width:36px;height:36px;min-height:36px;max-width:36px;flex-basis:36px;border-radius:10px;font-size:14px}.site-footer{padding:16px 18px;gap:9px;min-height:65px;flex-wrap:wrap}.site-footer .footer-credit{width:auto}.header-end button[aria-label]::after{max-width:calc(100vw - 32px);white-space:normal;width:max-content}.site-footer .footer-status{font-size:11px;max-width:100%}}

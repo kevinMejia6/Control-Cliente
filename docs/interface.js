@@ -36,7 +36,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebarBreakpoint.m
 function updateThemeButton(){
   const dark=document.documentElement.dataset.theme==='dark';
   const label=dark?'Activar modo claro':'Activar modo oscuro';
-  $('#theme-toggle').innerHTML=`<i class="fa-solid fa-${dark?'sun':'moon'} fa-fw" aria-hidden="true"></i><span>Modo ${dark?'claro':'oscuro'}</span>`;
+  $('#theme-toggle').innerHTML=`<i class="fa-solid fa-${dark?'sun':'moon'} fa-fw" aria-hidden="true"></i>`;
   $('#theme-toggle').setAttribute('aria-label',label);
   $('#theme-toggle').setAttribute('aria-pressed',String(dark));
   $('#theme-toggle').title=label;
