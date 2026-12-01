@@ -1,8 +1,8 @@
 {
   "name": "control-cliente",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Gestión de clientes y casos con almacenamiento local en el navegador",
-  "scripts": {"test": "node --test tests/*.cjs"},
+  "scripts": {"test": "node --test tests/*.cjs", "dev": "python3 scripts/dev-preview.py"},
   "engines": {"node": ">=22"}
 }

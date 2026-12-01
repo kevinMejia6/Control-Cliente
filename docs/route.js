@@ -2,7 +2,7 @@
    so reloading stays on the same case and the browser's back button works. */
 (function(){
   'use strict';
-  const names={clients:'clientes',cases:'pendientes',reminders:'recordatorios',activity:'actividad',overview:'resumen'};
+  const names={clients:'clientes',cases:'pendientes',reminders:'recordatorios',activity:'actividad',overview:'resumen',report:'reporte',attention:'hoy',trash:'papelera'};
   const pages=Object.fromEntries(Object.entries(names).map(([page,slug])=>[slug,page]));
   function address(){
     if(page==='detail'&&selectedCase)return '#/caso/'+encodeURIComponent(selectedCase);

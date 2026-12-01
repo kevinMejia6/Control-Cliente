@@ -1,0 +1,2 @@
+/* Shared loading mark for account startup and the isolated development preview. */
+window.NexoLoading={markup:()=>`<div class="nexo-loading" role="status" aria-live="polite"><div class="nexo-loading-brand" aria-hidden="true"><span class="nexo-loading-mark">n</span><span class="nexo-loading-word">nexo<span class="nexo-loading-dot">.</span></span></div><div class="nexo-loading-track" aria-hidden="true"><span></span></div><p>Cargando tu espacio…</p></div>`};

@@ -29,7 +29,7 @@
   const gate=document.createElement('section');gate.id='auth-gate';gate.setAttribute('aria-label','Iniciar sesión en Nexo');document.body.append(gate);
   const brand='<div class="gate-brand"><span class="brand-mark">n</span>nexo<span class="brand-dot">.</span></div>';
   function lock(state){root.dataset.auth=state;if(state!=='in'&&modal.open)modal.close();}
-  function showChecking(){lock('checking');gate.innerHTML=`<div class="gate-card gate-wait">${brand}<p><span class="gate-spinner" aria-hidden="true"></span> Cargando tu espacio…</p></div>`;}
+  function showChecking(){lock('checking');gate.innerHTML=NexoLoading.markup();}
   function showError(text){lock('out');gate.innerHTML=`<div class="gate-card">${brand}<h1>Sin conexión</h1><p class="gate-sub">${esc(text)}</p><button type="button" class="btn primary gate-submit" id="gate-retry">Intentar de nuevo</button></div>`;$('#gate-retry').onclick=start;}
   function showLogin(){
     lock('out');
