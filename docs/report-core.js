@@ -43,7 +43,14 @@
     }
     result.overdue.sort((a,b)=>a.due.localeCompare(b.due));return result;
   }
+  function dailyActivity(m){
+    const count=m.future?0:Math.floor((m.cutoff-m.start)/86400000)+1;
+    const days=Array.from({length:count},(_,i)=>({day:m.month+'-'+String(i+1).padStart(2,'0'),opened:0,closed:0})),byDay=new Map(days.map(d=>[d.day,d]));
+    for(const c of m.opened){const key=localDay(Date.parse(T.sla(c,m.cutoff).openedAt));if(byDay.has(key))byDay.get(key).opened++;}
+    for(const c of m.closed){const key=localDay(Date.parse(c.closedAt));if(byDay.has(key))byDay.get(key).closed++;}
+    return days;
+  }
   function cell(v){const s=String(v??'');return '"'+(/^[=+\-@\t\r\n]/.test(s)?"'"+s:s).replace(/"/g,'""')+'"';}
   function csv(rows){return '\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n');}
-  return{period,monthly,stateAt,attention,csv};
+  return{period,monthly,stateAt,attention,csv,dailyActivity};
 });

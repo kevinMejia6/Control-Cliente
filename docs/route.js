@@ -2,12 +2,12 @@
    so reloading stays on the same case and the browser's back button works. */
 (function(){
   'use strict';
-  const names={clients:'clientes',cases:'pendientes',reminders:'recordatorios',activity:'actividad',overview:'resumen',report:'reporte',attention:'hoy',trash:'papelera'};
-  const pages=Object.fromEntries(Object.entries(names).map(([page,slug])=>[slug,page]));
+  const names={clients:'clientes',cases:'pendientes',reminders:'recordatorios',activity:'actividad',overview:'resumen',report:'inicio',attention:'hoy',trash:'papelera'};
+  const pages=Object.fromEntries(Object.entries(names).map(([page,slug])=>[slug,page]));pages.reporte='report';pages.resumen='report';
   function address(){
     if(page==='detail'&&selectedCase)return '#/caso/'+encodeURIComponent(selectedCase);
     if(page==='client'&&selectedClient)return '#/cliente/'+encodeURIComponent(selectedClient);
-    return '#/'+(names[page]||'clientes');
+    return '#/'+(names[page]||'inicio');
   }
   function open(hash){
     const match=/^#\/([a-z]+)(?:\/(.+))?$/.exec(hash||'');if(!match)return false;
@@ -28,5 +28,5 @@
   };
   function restore(){restoring=true;try{render()}finally{restoring=false}history.replaceState(null,'',address());}
   if(open(location.hash))restore();else history.replaceState(null,'',address());
-  window.addEventListener('popstate',()=>{if(modal.open)modal.close();if(open(location.hash)){restore();window.scrollTo(0,0)}else{page='clients';selectedClient='';restore()}});
+  window.addEventListener('popstate',()=>{if(modal.open)modal.close();if(open(location.hash)){restore();window.scrollTo(0,0)}else{page='report';selectedClient='';restore()}});
 })();

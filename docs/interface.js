@@ -1,7 +1,7 @@
 'use strict';
 const menuButton=$('#menu'),sidebarOverlay=$('#sidebar-overlay');
-const uiIcons={clients:'users',cases:'cases'};
-const uiNames={clients:'Clientes',cases:'Pendientes'};
+const uiIcons={report:'grid',clients:'users',cases:'cases'};
+const uiNames={report:'Inicio',clients:'Clientes',cases:'Pendientes'};
 const sidebarBreakpoint=window.matchMedia('(max-width:900px)');
 function syncSidebar(){
   const mobile=sidebarBreakpoint.matches;
@@ -58,7 +58,7 @@ window.addEventListener('storage',event=>{
   syncSidebar();
 });
 updateThemeButton();
-$('.brand').onclick=e=>{e.preventDefault();go('clients')};
+$('.brand').onclick=e=>{e.preventDefault();reportClient='';go('report')};
 function polishInterface(){
   closeSidebar();
   if(page==='detail'){
@@ -77,7 +77,7 @@ function polishInterface(){
   $$('[data-client-view]').forEach(button=>button.onclick=()=>{clientView=button.dataset.clientView;render()});
   const current=page==='detail'||page==='client'?'clients':page;
   $('#mobile-navigation').innerHTML=Object.keys(uiNames).map(p=>`<button data-mobile-page="${p}" class="${p===current?'active':''}" ${p===current?'aria-current="page"':''}>${icon(uiIcons[p])}<span>${uiNames[p]}</span></button>`).join('');
-  $$('[data-mobile-page]').forEach(b=>b.onclick=()=>go(b.dataset.mobilePage));
+  $$('[data-mobile-page]').forEach(b=>b.onclick=()=>{if(b.dataset.mobilePage==='report')reportClient='';go(b.dataset.mobilePage)});
   $$('[data-stat]').forEach(b=>b.onclick=()=>{
     filters={q:'',status:'',client:'',priority:''};
     if(b.dataset.stat==='users'){go('clients');return}
